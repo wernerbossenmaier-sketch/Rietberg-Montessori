@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMS – Website-Blueprint: Struktur, Funktionsebenen & Consumer Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f4f1ea; --sand:#eae5d9; --paper:#fff; --ink:#2b2a26; --muted:#6b675e;
+    --green:#3c7a57; --green-d:#2f6144; --terra:#c8743a; --gold:#e0b77e;
+    /* Funktionsebenen */
+    --orient:#5b6b8c; --emotion:#c8743a; --info:#3c7a57; --trust:#b8863c; --action:#8a5069;
+    /* Bereichs-Codes */
+    --kh:#c8743a; --pr:#3c7a57; --plus:#5b6b8c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Playfair Display',Georgia,serif}
+  .italic{font-style:italic}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 30px}
+  .kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--terra)}
+  h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(2.1rem,4.6vw,3.2rem);line-height:1.08;margin:12px 0}
+  h2{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(1.6rem,3.2vw,2.15rem);margin:0 0 6px}
+  h3{font-family:'Playfair Display',serif;font-weight:600;font-size:1.15rem;margin:0}
+  p{font-size:1.02rem}
+  .lead{font-size:1.14rem;color:var(--muted);max-width:64ch}
+  section{padding:60px 0}
+  .band{background:var(--sand)}
+  .dark{background:#24402f;color:#eaf1ec}
+  .dark h2{color:#fff}.dark .lead{color:#cfe0d3}
+  .tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.05em;padding:3px 11px;border-radius:20px;background:var(--sand);color:var(--green-d)}
+  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .toc a{background:var(--paper);border-radius:30px;padding:8px 16px;font-size:.86rem;font-weight:500;color:var(--ink);text-decoration:none}
+
+  /* Funktionsebenen legend */
+  .layers{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+  .layer{background:var(--paper);border-radius:14px;padding:18px 16px}
+  .layer .d{width:14px;height:14px;border-radius:50%;margin-bottom:10px}
+  .layer h3{font-size:1rem;margin-bottom:4px}
+  .layer p{font-size:.85rem;color:var(--muted)}
+
+  /* template wireframes */
+  .tpls{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:30px}
+  .tpl{background:var(--paper);border-radius:18px;padding:22px 22px 24px}
+  .tpl .hd{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+  .tpl .hd .no{font-family:'Playfair Display',serif;color:var(--terra);font-size:1.1rem;font-weight:600}
+  .tpl .sub{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+  .blk{border-radius:9px;padding:9px 12px;margin-bottom:7px;background:var(--cream);display:flex;gap:10px;align-items:flex-start}
+  .blk .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
+  .blk .bt{font-weight:600;font-size:.9rem}
+  .blk .bd{font-size:.8rem;color:var(--muted)}
+  .blk.hero{padding:14px 12px;background:#efece3}
+  .multi{display:flex;gap:4px;flex:none;margin-top:3px}
+  .multi span{width:9px;height:9px;border-radius:50%}
+
+  /* journey */
+  .stage{background:var(--paper);border-radius:18px;padding:24px;margin-top:24px}
+  .stage .sh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .stage .badge{font-size:.72rem;font-weight:700;color:#fff;padding:4px 12px;border-radius:20px}
+  .stage .persona{font-size:.9rem;color:var(--muted);margin:6px 0 16px}
+  table{width:100%;border-collapse:collapse;font-size:.86rem}
+  th,td{text-align:left;padding:10px 12px;vertical-align:top}
+  thead th{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:2px solid var(--sand)}
+  tbody tr:nth-child(even){background:var(--cream)}
+  td .ph{font-family:'Playfair Display',serif;font-weight:600;color:var(--green-d)}
+  td .em{color:var(--terra);font-style:italic}
+  .cross{background:#fff7ee;border-radius:14px;padding:20px 24px;margin-top:22px}
+  .cross b{color:var(--green-d)}
+  .note{color:var(--muted);font-size:.9rem;margin-top:14px}
+  @media(max-width:860px){ .layers{grid-template-columns:1fr 1fr} .tpls{grid-template-columns:1fr} table{font-size:.8rem} th,td{padding:8px} }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section style="padding-top:66px;padding-bottom:34px">
+  <div class="wrap">
+    <div class="kicker">Website-Blueprint · Rietberg Montessori Schule</div>
+    <h1>Struktur, Funktionsebenen<br>&amp; Consumer Journey</h1>
+    <p class="lead">Ein prototypischer Bauplan der Website: welche Seitentypen es gibt, wie ihre Inhalte aufgebaut sind, welche Funktion jeder Block erfüllt – und wie Eltern je nach Alter ihres Kindes zur Schule finden.</p>
+    <div class="toc">
+      <a href="#ebenen">1 · Funktionsebenen</a>
+      <a href="#templates">2 · Template-Struktur</a>
+      <a href="#journey">3 · Consumer Journey</a>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · FUNKTIONSEBENEN -->
+<section id="ebenen" class="dark">
+  <div class="wrap">
+    <span class="tag" style="background:rgba(255,255,255,.1);color:#e7b98a">Teil 1</span>
+    <h2 style="margin-top:12px">Die fünf Funktionsebenen</h2>
+    <p class="lead">Jeder Inhaltsblock erfüllt eine Funktion. Eine starke Seite orchestriert alle fünf – und macht immer klar, wo man ist, berührt emotional, informiert sachlich, belegt mit Beweisen und führt zur Handlung.</p>
+    <div class="layers">
+      <div class="layer"><div class="d" style="background:var(--orient)"></div><h3>Orientierung</h3><p>Wo bin ich, wohin kann ich? Navigation, Wegweiser, Einstiege.</p></div>
+      <div class="layer"><div class="d" style="background:var(--emotion)"></div><h3>Emotion &amp; Story</h3><p>Berührt, schafft Nähe und Vertrauen ins Bauchgefühl.</p></div>
+      <div class="layer"><div class="d" style="background:var(--info)"></div><h3>Information</h3><p>Sachliche Substanz: Konzept, Ablauf, Fakten, Antworten.</p></div>
+      <div class="layer"><div class="d" style="background:var(--trust)"></div><h3>Vertrauen &amp; Beweis</h3><p>Stimmen, Zahlen, Transparenz, Alumni – belegt das Versprechen.</p></div>
+      <div class="layer"><div class="d" style="background:var(--action)"></div><h3>Handlung</h3><p>Der nächste Schritt: Besichtigung, Schnuppern, Anmeldung, Kontakt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · TEMPLATE-STRUKTUR -->
+<section id="templates">
+  <div class="wrap">
+    <span class="tag">Teil 2</span>
+    <h2 style="margin-top:12px">Template- &amp; Content-Struktur</h2>
+    <p class="lead">Sechs Seitentypen decken die ganze Website ab. Jeder Block ist mit seiner Funktionsebene markiert (farbiger Punkt) – so sieht man auf einen Blick, ob eine Seite ausgewogen ist.</p>
+    <div class="tpls">
+
+      <!-- Startseite -->
+      <div class="tpl">
+        <div class="hd"><span class="no">A</span><h3>Startseite</h3></div>
+        <div class="sub">Das Schaufenster – emotional öffnen, orientieren, zur Handlung führen.</div>
+        <div class="blk hero"><span class="multi"><span style="background:var(--emotion)"></span><span style="background:var(--action)"></span></span><div><div class="bt">Hero: formatfüllendes Bild + Kernbotschaft + CTA</div><div class="bd">„Hilf mir, es selbst zu tun." · Besichtigung vereinbaren</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--orient)"></span><div><div class="bt">Schnell-Einstieg „Folge dem Kind"</div><div class="bd">Interessens-Chips: Alter, Kosten, Lernen ohne Noten …</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--info)"></span><div><div class="bt">Die Schule auf einen Blick</div><div class="bd">Kurzprofil, Alter 3–12, zweisprachig, Tagesschule</div></div></div>
+        <div class="blk"><span class="multi"><span style="background:var(--emotion)"></span><span style="background:var(--info)"></span></span><div><div class="bt">Montessori erleben</div><div class="bd">Tagesrhythmus / freie Arbeit erfahrbar gemacht</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--orient)"></span><div><div class="bt">Bereiche (farbcodiert)</div><div class="bd">Kinderhaus · Primar · RietbergPlus</div></div></div>
+        <div class="blk"><span class="multi"><span style="background:var(--trust)"></span><span style="background:var(--emotion)"></span></span><div><div class="bt">Stimmen &amp; Zahlen</div><div class="bd">Elternmeinungen, Alumni, „Rietberg in Zahlen"</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--action)"></span><div><div class="bt">Abschluss-CTA</div><div class="bd">Besichtigung / Kontakt – klar und einladend</div></div></div>
+      </div>
+
+      <!-- Bereichs-Seite -->
+      <div class="tpl">
+        <div class="hd"><span class="no">B</span><h3>Bereichs-Seite</h3></div>
+        <div class="sub">Kinderhaus / Primar / RietbergPlus – je in ihrer Bereichs-Farbe.</div>
+        <div class="blk hero"><span class="multi"><span style="background:var(--emotion)"></span><span style="background:var(--orient)"></span></span><div><div class="bt">Hero in Bereichs-Farbe + echtes Bild</div><div class="bd">z. B. Kinderhaus (Terracotta): „Hilf mir, es selbst zu tun"</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--info)"></span><div><div class="bt">Kernversprechen des Bereichs</div><div class="bd">Was diese Stufe besonders macht</div></div></div>
+        <div class="blk"><span class="multi"><span style="background:var(--emotion)"></span><span style="background:var(--info)"></span></span><div><div class="bt">Ein Tag / Wie gelernt wird</div><div class="bd">„freie Wahl der Arbeit", Altersmischung, Konzentration</div></div></div>
+        <div class="blk"><span class="multi"><span style="background:var(--info)"></span><span style="background:var(--trust)"></span></span><div><div class="bt">Was uns besonders macht</div><div class="bd">Die „Perlen" prominent – nicht am Seitenende versteckt</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--trust)"></span><div><div class="bt">Anschluss / Übertritt (Primar)</div><div class="bd">Gymi-Vorbereitung, was danach kommt</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--action)"></span><div><div class="bt">CTA: Besichtigung / Schnuppern</div><div class="bd">Direkt aus dem Bereich heraus</div></div></div>
+      </div>
+
+      <!-- Themen-/Antwort-Seite -->
+      <div class="tpl">
+        <div class="hd"><span class="no">C</span><h3>Themen- / Antwort-Seite</h3></div>
+        <div class="sub">„Fragen, die Eltern bewegen" – Vertrauen durch Klarheit (Montessori &amp; KI, Lernen ohne Noten, Kosten …).</div>
+        <div class="blk hero"><span class="dot" style="background:var(--orient)"></span><div><div class="bt">Frage als Titel</div><div class="bd">Spricht die echte Elternfrage direkt an</div></div></div>
+        <div class="blk"><span class="multi"><span style="background:var(--info)"></span><span style="background:var(--trust)"></span></span><div><div class="bt">Klare Antwort + Beleg</div><div class="bd">Auf den Punkt, mit Fakten/Quelle untermauert</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--emotion)"></span><div><div class="bt">Vertiefung + Bild</div><div class="bd">Beispiel, Geschichte, Anschaulichkeit</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--orient)"></span><div><div class="bt">Verwandte Fragen</div><div class="bd">Hält im Themen-Sog, statt Sackgasse</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--action)"></span><div><div class="bt">CTA</div><div class="bd">Weiter zu Besichtigung / passender Bereich</div></div></div>
+      </div>
+
+      <!-- Aufnahme-Funnel -->
+      <div class="tpl">
+        <div class="hd"><span class="no">D</span><h3>Aufnahme-Funnel</h3></div>
+        <div class="sub">Anmeldung / Schnuppern / Kosten – der Weg zur Entscheidung.</div>
+        <div class="blk hero"><span class="dot" style="background:var(--info)"></span><div><div class="bt">Prozess Schritt für Schritt</div><div class="bd">Vom ersten Kontakt bis zum Vertrag – transparent</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--trust)"></span><div><div class="bt">Transparenz &amp; Kosten</div><div class="bd">Ehrliche Preistabelle, „alles inklusive"</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--action)"></span><div><div class="bt">Terminwahl / Formular</div><div class="bd">Reibungslos, wenige Felder, klarer Nutzen</div></div></div>
+        <div class="blk"><span class="multi"><span style="background:var(--trust)"></span><span style="background:var(--action)"></span></span><div><div class="bt">Kontakt für Rückfragen</div><div class="bd">Ansprechperson mit Gesicht &amp; Namen</div></div></div>
+      </div>
+
+      <!-- Aktuelles -->
+      <div class="tpl">
+        <div class="hd"><span class="no">E</span><h3>Aktuelles / News</h3></div>
+        <div class="sub">Lebendigkeit &amp; Beweis, dass Schule lebt.</div>
+        <div class="blk hero"><span class="dot" style="background:var(--orient)"></span><div><div class="bt">Übersicht + Filter</div><div class="bd">Events, Neuigkeiten, Einblicke – gepflegt (keine Platzhalter!)</div></div></div>
+        <div class="blk"><span class="multi"><span style="background:var(--info)"></span><span style="background:var(--emotion)"></span></span><div><div class="bt">Einzelbeitrag</div><div class="bd">Bild + Geschichte aus dem Schulalltag</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--action)"></span><div><div class="bt">CTA: Newsletter / Termin</div><div class="bd">Bindung aufbauen</div></div></div>
+      </div>
+
+      <!-- Kontakt -->
+      <div class="tpl">
+        <div class="hd"><span class="no">F</span><h3>Kontakt</h3></div>
+        <div class="sub">Der letzte Meter – niedrigschwellig.</div>
+        <div class="blk hero"><span class="multi"><span style="background:var(--orient)"></span><span style="background:var(--action)"></span></span><div><div class="bt">Kontaktwege + Anfahrt</div><div class="bd">Karte, Telefon, E-Mail, Öffnungszeiten</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--trust)"></span><div><div class="bt">Ansprechpersonen</div><div class="bd">Sekretariat &amp; Schulleitung mit Foto</div></div></div>
+        <div class="blk"><span class="dot" style="background:var(--action)"></span><div><div class="bt">Direkt-Formular</div><div class="bd">Kurz, klar, mit Erwartung „wir melden uns in 24 h"</div></div></div>
+      </div>
+
+    </div>
+    <p class="note">Legende der Punkte: <span style="color:var(--orient)">●</span> Orientierung &nbsp; <span style="color:var(--emotion)">●</span> Emotion &nbsp; <span style="color:var(--info)">●</span> Information &nbsp; <span style="color:var(--trust)">●</span> Vertrauen &nbsp; <span style="color:var(--action)">●</span> Handlung &nbsp;— mehrere Punkte = der Block bedient mehrere Ebenen.</p>
+  </div>
+</section>
+
+<!-- 3 · CONSUMER JOURNEY -->
+<section id="journey" class="band">
+  <div class="wrap">
+    <span class="tag">Teil 3</span>
+    <h2 style="margin-top:12px">Consumer Journey je Altersstufe</h2>
+    <p class="lead">Die Entscheidung trifft immer ein Elternteil – aber Bedürfnis, Sorge und Frage unterscheiden sich stark nach Alter des Kindes. Die Journey folgt sechs Phasen: Aufmerksamkeit → Interesse → Abwägung → Entscheidung → Anmeldung → Bindung.</p>
+
+    <!-- Kinderhaus -->
+    <div class="stage">
+      <div class="sh"><span class="badge" style="background:var(--kh)">KINDERHAUS · 3–6</span><h3>Der erste große Schritt</h3></div>
+      <div class="persona">Eltern geben ihr sehr junges Kind erstmals in Betreuung – emotional aufgeladen, viel Bauchgefühl, Sicherheit ist alles.</div>
+      <table>
+        <thead><tr><th style="width:14%">Phase</th><th style="width:30%">Elternfrage / Bedürfnis</th><th style="width:16%">Emotion</th><th style="width:18%">Touchpoint</th><th style="width:22%">Passender Inhalt</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ph">Aufmerksamkeit</span></td><td>„Gibt es hier eine gute, liebevolle Betreuung ab 3?"</td><td><span class="em">Sehnsucht + Sorge</span></td><td>Google, Empfehlung, Insta</td><td>Startseite-Hero, „Kinderhaus" sichtbar</td></tr>
+          <tr><td><span class="ph">Interesse</span></td><td>„Was ist ein Kinderhaus – anders als ein Kindergarten?"</td><td><span class="em">Neugier</span></td><td>Bereichs-Seite Kinderhaus</td><td>„Echte Arbeit statt Spiel", Ein-Tag-Einblick</td></tr>
+          <tr><td><span class="ph">Abwägung</span></td><td>„Ist mein Kind sicher &amp; glücklich? Zeiten, Sprache, Essen?"</td><td><span class="em">Vorsicht</span></td><td>FAQ, Betreuung, Kosten</td><td>Transparenz, Betreuungsschlüssel, Fotos echter Kinder</td></tr>
+          <tr><td><span class="ph">Entscheidung</span></td><td>„Ich will das mit eigenen Augen sehen."</td><td><span class="em">Vertrauen wächst</span></td><td>Besichtigung / Schnuppern</td><td>Einfacher Termin-CTA, Ansprechperson</td></tr>
+          <tr><td><span class="ph">Anmeldung</span></td><td>„Wie läuft die Eingewöhnung ab?"</td><td><span class="em">Erleichterung</span></td><td>Aufnahme-Funnel</td><td>Klarer Prozess, Eingewöhnungstage erklärt</td></tr>
+          <tr><td><span class="ph">Bindung</span></td><td>„Wir gehören dazu – und erzählen es weiter."</td><td><span class="em">Zugehörigkeit</span></td><td>Aktuelles, Events, Newsletter</td><td>Schulleben, Elterngemeinschaft</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Unterstufe -->
+    <div class="stage">
+      <div class="sh"><span class="badge" style="background:var(--pr)">UNTERSTUFE · 6–9</span><h3>Schule – aber anders</h3></div>
+      <div class="persona">Eltern entscheiden bewusst gegen/für die Regelschule. Sie prüfen, ob „ohne Noten" wirklich trägt.</div>
+      <table>
+        <thead><tr><th style="width:14%">Phase</th><th style="width:30%">Elternfrage / Bedürfnis</th><th style="width:16%">Emotion</th><th style="width:18%">Touchpoint</th><th style="width:22%">Passender Inhalt</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ph">Aufmerksamkeit</span></td><td>„Gibt es eine echte Alternative zur Regelschule?"</td><td><span class="em">Suchend</span></td><td>Google „Privatschule Zürich", Empfehlung</td><td>Startseite, Zukunftskompetenzen</td></tr>
+          <tr><td><span class="ph">Interesse</span></td><td>„Wie lernen Kinder hier lesen, schreiben, rechnen?"</td><td><span class="em">Interessiert-skeptisch</span></td><td>Bereichs-Seite Primar</td><td>„Wie gelernt wird", freie Wahl der Arbeit</td></tr>
+          <tr><td><span class="ph">Abwägung</span></td><td>„Lernen ohne Noten – funktioniert das wirklich?"</td><td><span class="em">Zweifel</span></td><td>Themen-Seiten, FAQ</td><td>„Lernen ohne Noten", „Montessori – funktioniert das?"</td></tr>
+          <tr><td><span class="ph">Entscheidung</span></td><td>„Passt mein Kind hier hin – und wir?"</td><td><span class="em">Abwägend</span></td><td>Besichtigung, Elternstimmen</td><td>Elternmeinungen, Besichtigung-CTA</td></tr>
+          <tr><td><span class="ph">Anmeldung</span></td><td>„Wie ist der Ablauf, was kostet es genau?"</td><td><span class="em">Entschlossen</span></td><td>Aufnahme-Funnel, Kosten</td><td>Transparente Kosten, Prozess</td></tr>
+          <tr><td><span class="ph">Bindung</span></td><td>„Mein Kind blüht auf – ich empfehle euch."</td><td><span class="em">Stolz</span></td><td>Community, Aktuelles</td><td>Schulalltag, Mitmach-Formate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mittelstufe -->
+    <div class="stage">
+      <div class="sh"><span class="badge" style="background:var(--plus)">MITTELSTUFE · 9–12</span><h3>Der Blick aufs Gymnasium</h3></div>
+      <div class="persona">Jetzt zählt der Anschluss: Bereitet Montessori wirklich aufs Gymi vor? Sorge um den Übertritt dominiert.</div>
+      <table>
+        <thead><tr><th style="width:14%">Phase</th><th style="width:30%">Elternfrage / Bedürfnis</th><th style="width:16%">Emotion</th><th style="width:18%">Touchpoint</th><th style="width:22%">Passender Inhalt</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ph">Aufmerksamkeit</span></td><td>„Schafft mein Kind später den Sprung ans Gymi?"</td><td><span class="em">Leistungssorge</span></td><td>Google „Gymi-Vorbereitung", Empfehlung</td><td>Zukunftskompetenzen, Gymi-Vorbereitung sichtbar</td></tr>
+          <tr><td><span class="ph">Interesse</span></td><td>„Wie bereitet ihr konkret vor?"</td><td><span class="em">Prüfend</span></td><td>Primar-Mittelstufe, RietbergPlus</td><td>„Und was ist mit der Zukunft?", Gymi-Vorbereitung inklusive</td></tr>
+          <tr><td><span class="ph">Abwägung</span></td><td>„Gibt es Belege – wo sind eure Ehemaligen heute?"</td><td><span class="em">Beweis-hungrig</span></td><td>Alumni-Stimmen, Zahlen</td><td>Alumni (ETH, Uni …), „Rietberg in Zahlen"</td></tr>
+          <tr><td><span class="ph">Entscheidung</span></td><td>„Ist der Wechsel jetzt noch sinnvoll?"</td><td><span class="em">Abwägend, eilig</span></td><td>Besichtigung, Beratung</td><td>Persönliches Gespräch, Übertritts-Infoabend</td></tr>
+          <tr><td><span class="ph">Anmeldung</span></td><td>„Quereinstieg – wie geht das?"</td><td><span class="em">Pragmatisch</span></td><td>Aufnahme-Funnel</td><td>Prozess für Quereinsteiger, Schnupperwoche</td></tr>
+          <tr><td><span class="ph">Bindung</span></td><td>„Beste Entscheidung – meine Tochter ist bereit."</td><td><span class="em">Dankbarkeit</span></td><td>Alumni-Netzwerk, Empfehlung</td><td>Übertritts-Erfolge, Ehemaligen-Geschichten</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cross">
+      <b>Querschnitt-Persona „Quereinsteiger":</b> Über alle Stufen hinweg wechseln Familien aus der Regelschule (oft in Unter-/Mittelstufe). Ihr Bedürfnis: schnelle Klarheit zu Ablauf, Eingewöhnung und Anschluss. Empfehlung: ein klar auffindbarer Einstieg „Wechsel an die Rietberg" mit eigenem Kurz-Funnel – nicht in den Standardprozess versteckt.
+    </div>
+    <p class="note">Leseweise: Jede Zeile beantwortet „Welchen Inhalt braucht dieses Elternteil in dieser Phase – und wo lebt er auf der Website?" Das verbindet Teil 2 (Struktur) mit realen Bedürfnissen.</p>
+  </div>
+</section>
+
+<div style="background:#24402f;color:#9fb6a6;text-align:center;padding:24px;font-size:.82rem">Website-Blueprint · Rietberg Montessori Schule · Struktur, Funktionsebenen &amp; Consumer Journey</div>
+</body>
+</html>
